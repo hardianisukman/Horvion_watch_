@@ -1,0 +1,993 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Horvion Watch - Keanggunan dalam Waktu</title>
+    
+    <style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  background-color: #030303;
+  color: #f5f5f5;
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+}
+
+/* ==========================
+   Header & Navigation
+========================== */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 60px;
+  background: rgba(15, 15, 15, 0.9);
+  position: fixed;
+  width: 100%;
+  top: 0;
+  z-index: 1000;
+  border-bottom: 1px solid #222;
+}
+
+header h1 {
+  color: #d4af37;
+  letter-spacing: 2px;
+  font-size: 26px;
+}
+
+nav a {
+  color: #f5f5f5;
+  margin: 0 15px;
+  text-decoration: none;
+  font-size: 15px;
+  transition: color 0.3s;
+}
+
+nav a:hover {
+  color: #d4af37;
+}
+
+/* Tombol Logout di header */
+.nav-btn {
+  margin-left: 15px;
+  padding: 8px 16px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 14px;
+  background: #b62828;
+  color: #fff;
+  transition: all 0.3s ease;
+}
+
+.nav-btn:hover {
+  background: #8b2020;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+}
+
+/* ==========================
+   Hero Section
+========================== */
+.hero {
+  position: relative;
+  height: 100vh;
+  width: 100%;
+  background-image: url("img/wkt.jpg");
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  color: #fff;
+  overflow: hidden;
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 30% 50%, rgba(0, 0, 0, 0.534), transparent 70%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  background: rgba(0, 0, 0, 0.747);
+  padding: 60px 40px;
+  border-radius: 16px;
+  backdrop-filter: blur(6px);
+  border: 1px solid rgba(212, 175, 55, 0.3);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.5);
+  animation: fadeInHero 1.2s ease-out forwards;
+}
+
+.hero h2 {
+  font-size: 52px;
+  color: #d4af37;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  text-shadow: 0 0 12px rgba(212, 175, 55, 0.363);
+  margin-bottom: 20px;
+}
+
+.hero p {
+  font-size: 20px;
+  color: #f1f1f1;
+  line-height: 1.6;
+  margin-bottom: 35px;
+}
+
+.hero button {
+  background: linear-gradient(135deg, #d4af37 0%, #b9962d 100%);
+  color: #000;
+  padding: 14px 40px;
+  font-size: 16px;
+  font-weight: 600;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(212, 175, 55, 0.4);
+  transition: all 0.3s ease;
+}
+
+.hero button:hover {
+  transform: translateY(-2px);
+  background: linear-gradient(135deg, #b9962d 0%, #d4af37 100%);
+  box-shadow: 0 8px 20px rgba(212, 175, 55, 0.5);
+}
+
+@keyframes fadeInHero {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ==========================
+   Sections (Products, About, Contact)
+========================== */
+.products,
+.about,
+.contact {
+  padding: 100px 60px;
+  text-align: center;
+}
+
+.products {
+  background-color: #111;
+}
+
+.about {
+  background-color: #0d0d0d;
+  color: #ccc;
+}
+
+/* === Tentang Kami === */
+.about {
+  position: relative;
+  overflow: hidden;
+}
+
+.about::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 30% 20%, rgba(212, 175, 55, 0.08), transparent 60%),
+              radial-gradient(circle at 70% 80%, rgba(255, 255, 255, 0.05), transparent 70%);
+  filter: blur(60px);
+  z-index: 0;
+  box-shadow: inset 0 0 80px rgba(212, 175, 55, 0.1);
+
+}
+
+
+
+.about h2,
+.about p {
+  position: relative;
+  z-index: 1;
+}
+
+
+.contact {
+  background-color: #111;
+}
+
+.products h2,
+.about h2,
+.contact h2 {
+  color: #d4af37;
+  font-size: 28px;
+  margin-bottom: 40px;
+}
+
+.about p {
+  max-width: 800px;
+  margin: auto;
+  line-height: 1.8;
+  font-size: 15px;
+  color: #ddd;
+}
+
+.contact p {
+  font-size: 16px;
+  color: #ccc;
+  margin-bottom: 15px;
+}
+
+/* ==========================
+   Product Grid & Cards
+========================== */
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 30px;
+  align-items: stretch;
+}
+
+.product {
+  background: #1a1a1a;
+  border-radius: 10px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.product img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+.product h3 {
+  margin: 15px 0 10px;
+  color: #f5f5f5;
+  font-size: 18px;
+  min-height: 50px;
+}
+
+.product span {
+  display: block;
+  font-weight: bold;
+  color: #d4af37;
+  margin-bottom: 15px;
+}
+
+.product button {
+  background: #d4af37;
+  color: #000;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.3s;
+  font-weight: 600;
+}
+
+.product button:hover {
+  background: #b9962d;
+}
+
+/* ==========================
+   Cart & Checkout
+========================== */
+.cart-icon {
+  font-size: 24px;
+  cursor: pointer;
+  color: #d4af37;
+  margin-left: 15px;
+  position: relative;
+}
+
+.cart-icon::after {
+  content: attr(data-count);
+  position: absolute;
+  top: -8px;
+  right: -10px;
+  background: #d4af37;
+  color: #000;
+  font-size: 12px;
+  padding: 2px 6px;
+  border-radius: 50%;
+  display: none;
+}
+
+.cart-icon[data-count]:not([data-count="0"])::after {
+  display: block;
+}
+
+.cart-popup,
+.checkout-popup {
+  display: none;
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: #1a1a1a;
+  border-radius: 12px;
+  z-index: 2000;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.6);
+}
+
+.cart-popup {
+  width: 95%;
+  max-width: 600px;
+  padding: 30px;
+  max-height: 80vh;
+  overflow-y: auto;
+  animation: fadeIn 0.3s ease;
+}
+
+.checkout-popup {
+  width: 90%;
+  max-width: 400px;
+  padding: 25px;
+}
+
+.cart-popup h3,
+.checkout-popup h3 {
+  color: #d4af37;
+  margin-bottom: 20px;
+  text-align: center;
+  font-size: 22px;
+}
+
+.close-btn {
+  background: none;
+  border: none;
+  color: #f5f5f5;
+  float: right;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.cart-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #222;
+  padding: 12px 15px;
+  border-radius: 8px;
+  margin-bottom: 10px;
+}
+
+.cart-item span {
+  font-size: 15px;
+  color: #fff;
+}
+
+.cart-item button {
+  background: #b62828;
+  color: #fff;
+  border: none;
+  padding: 5px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.cart-item button:hover {
+  background: #8b2020;
+}
+
+#totalPrice {
+  text-align: right;
+  margin-top: 10px;
+  font-weight: 600;
+  font-size: 16px;
+  color: #d4af37;
+}
+
+.cart-popup button.main-btn,
+.checkout-popup button.main-btn {
+  display: block;
+  width: 100%;
+  background: #d4af37;
+  color: #000;
+  border: none;
+  padding: 12px;
+  font-weight: 600;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.cart-popup button.main-btn:hover,
+.checkout-popup button.main-btn:hover {
+  background: #b9962d;
+}
+
+input,
+select {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 12px;
+  border: none;
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+/* ==========================
+   Toast Notifications
+========================== */
+.toast {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  background: #d4af37;
+  color: #000;
+  padding: 12px 20px;
+  border-radius: 6px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+  display: none;
+  font-weight: 600;
+  z-index: 3000;
+}
+
+/* ==========================
+   Footer
+========================== */
+footer {
+  background: #0a0a0a;
+  padding: 30px 20px;
+  text-align: center;
+  color: #aaa;
+  border-top: 1px solid #222;
+}
+
+footer a {
+  color: #d4af37;
+  text-decoration: none;
+  margin: 0 8px;
+  font-weight: 500;
+  transition: color 0.3s;
+}
+
+footer a:hover {
+  color: #fff;
+}
+
+/* ==========================
+   Animations
+========================== */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -60%);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%);
+  }
+}
+
+/* ==========================
+   Responsive
+========================== */
+@media (max-width: 768px) {
+  header {
+    flex-direction: column;
+    padding: 20px;
+  }
+
+  nav {
+    margin-top: 10px;
+  }
+
+  .hero h2 {
+    font-size: 28px;
+  }
+
+  .hero p {
+    font-size: 16px;
+  }
+
+  .hero {
+    background-size: cover;
+    background-position: center top;
+  }
+}
+
+
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Horvion Watch</h1>
+<nav>
+  <a href="#home">Home</a>
+  <a href="#produk">Produk</a>
+  <a href="#tentang">Tentang</a>
+  <a href="#kontak">Kontak</a>
+  <span class="cart-icon" id="cartIcon" onclick="openCart()" data-count="0">🛒</span>
+  <button id="logoutBtn" class="nav-btn">Logout</button>
+</nav>
+
+    </header>
+
+    <section class="hero" id="home">
+      <div class="hero-content">
+        <h2>Keanggunan Dalam Setiap Detik</h2>
+        <p>Temukan jam tangan premium yang memancarkan gaya dan ketepatan.</p>
+        <button onclick="document.getElementById('produk').scrollIntoView({behavior:'smooth'})">Belanja Sekarang</button>
+      </div>
+    </section>
+
+<section class="products" id="produk">
+  <h2>Koleksi Terbaru</h2>
+  <div class="product-grid">
+    <div class="product">
+      <img src="img/3.jpg" alt="Alexandre Christie" />
+      <h3>Alexandre Christie</h3>
+      <span>Rp 2.499.000</span>
+      <button>Tambah ke Keranjang</button>
+    </div>
+    <div class="product">
+      <img src="img/Rolex.jpg" alt="Rolex" />
+      <h3>Rolex</h3>
+      <span>Rp 2.199.000</span>
+      <button>Tambah ke Keranjang</button>
+    </div>
+    <div class="product">
+      <img src="img/Aokeyo.webp" alt="Aokeyo" />
+      <h3>Aokeyo</h3>
+      <span>Rp 1.762.000</span>
+      <button>Tambah ke Keranjang</button>
+    </div>
+    <div class="product">
+      <img src="img/Biden.webp" alt="Biden" />
+      <h3>Biden</h3>
+      <span>Rp 567.000</span>
+      <button>Tambah ke Keranjang</button>
+    </div>
+    <div class="product">
+      <img src="img/Binbond.webp" alt="Binbond" />
+      <h3>Binbond</h3>
+      <span>Rp 936.000</span>
+      <button>Tambah ke Keranjang</button>
+    </div>
+    <div class="product">
+      <img src="img/Casio.webp" alt="Casio" />
+      <h3>Casio</h3>
+      <span>Rp 469.000</span>
+      <button>Tambah ke Keranjang</button>
+    </div>
+    <div class="product">
+      <img src="img/Colombia.webp" alt="Colombia" />
+      <h3>Colombia</h3>
+      <span>Rp 2.352.000</span>
+      <button>Tambah ke Keranjang</button>
+    </div>
+    <div class="product">
+      <img src="img/Crono.webp" alt="Crono" />
+      <h3>Crono</h3>
+      <span>Rp 594.000</span>
+      <button>Tambah ke Keranjang</button>
+    </div>
+    <div class="product">
+      <img src="img/Eiger.webp" alt="Eiger" />
+      <h3>Eiger</h3>
+      <span>Rp 2.876.000</span>
+      <button>Tambah ke Keranjang</button>
+    </div>
+    <div class="product">
+      <img src="img/Lige (2).webp" alt="Lige" />
+      <h3>Lige</h3>
+      <span>Rp 1.765.000</span>
+      <button>Tambah ke Keranjang</button>
+    </div>
+    <div class="product">
+      <img src="img/Lige 3.webp" alt="Lige" />
+      <h3>Lige Blue</h3>
+      <span>Rp 2.124.000</span>
+      <button>Tambah ke Keranjang</button>
+    </div>
+    <div class="product">
+      <img src="img/Lige.webp" alt="Lige" />
+      <h3>Lige White</h3>
+      <span>Rp 2.000.000</span>
+      <button>Tambah ke Keranjang</button>
+    </div>
+    <div class="product">
+      <img src="img/Olevs.webp" alt="Olevs" />
+      <h3>Olevs</h3>
+      <span>Rp 736.000</span>
+      <button>Tambah ke Keranjang</button>
+    </div>
+    <div class="product">
+      <img src="img/Orlando.jpg" alt="Orlando" />
+      <h3>Orlando</h3>
+      <span>Rp 890.000</span>
+      <button>Tambah ke Keranjang</button>
+    </div>
+    <div class="product">
+      <img src="img/Aiyishi.webp" alt="Aiyishi" />
+      <h3>Aiyishi</h3>
+      <span>Rp 1.200.000</span>
+      <button>Tambah ke Keranjang</button>
+    </div>
+    <div class="product">
+      <img src="img/Luxury.webp" alt="Luxury" />
+      <h3>Luxury</h3>
+      <span>Rp 654.000</span>
+      <button>Tambah ke Keranjang</button>
+    </div>
+    <div class="product">
+      <img src="img/Luxury 1.webp" alt="Luxury" />
+      <h3>Luxury</h3>
+      <span>Rp 739.000</span>
+      <button>Tambah ke Keranjang</button>
+    </div>
+    <div class="product">
+      <img src="img/Zunpai.webp" alt="Zunpai" />
+      <h3>Zunpai</h3>
+      <span>Rp 579.000</span>
+      <button>Tambah ke Keranjang</button>
+    </div>
+    <div class="product">
+      <img src="img/Zunpai1.webp" alt="Zunpai" />
+      <h3>Zunpai 2</h3>
+      <span>Rp 713.000</span>
+      <button>Tambah ke Keranjang</button>
+    </div>
+    <div class="product">
+      <img src="img/Zunpai2.webp" alt="Zunpai" />
+      <h3>Zunpai 3</h3>
+      <span>Rp 760.000</span>
+      <button>Tambah ke Keranjang</button>
+    </div>
+    <div class="product">
+      <img src="img/Seiko.webp" alt="Zunpai" />
+      <h3>Seiko</h3>
+      <span>Rp 87.672.000</span>
+      <button>Tambah ke Keranjang</button>
+    </div>
+    <div class="product">
+      <img src="img/Omega.webp" alt="Zunpai" />
+      <h3>Omega</h3>
+      <span>Rp 125.543.000</span>
+      <button>Tambah ke Keranjang</button>
+    </div>
+    <div class="product">
+      <img src="img/Cartier.webp" alt="Zunpai" />
+      <h3>Cartier</h3>
+      <span>Rp 93.659.000</span>
+      <button>Tambah ke Keranjang</button>
+    </div>
+    <div class="product">
+      <img src="img/Baume.webp" alt="Zunpai" />
+      <h3>Baume</h3>
+      <span>Rp 67.749.000</span>
+      <button>Tambah ke Keranjang</button>
+    </div>
+    <div class="product">
+      <img src="img/Heuer.webp" alt="Zunpai" />
+      <h3>Heuer</h3>
+      <span>Rp 9.486.000</span>
+      <button>Tambah ke Keranjang</button>
+    </div>
+    <div class="product">
+      <img src="img/Vacheron Constantin.webp" alt="Zunpai" />
+      <h3>Vacheron Constantin</h3>
+      <span>Rp 34.236.000</span>
+      <button>Tambah ke Keranjang</button>
+    </div>
+    <div class="product">
+      <img src="img/Jaeger.webp" alt="Zunpai" />
+      <h3>Jaeger</h3>
+      <span>Rp 8.207.000</span>
+      <button>Tambah ke Keranjang</button>
+    </div>
+    <div class="product">
+      <img src="img/Enicar.webp" alt="Zunpai" />
+      <h3>Enicar</h3>
+      <span>Rp 63.377.000</span>
+      <button>Tambah ke Keranjang</button>
+    </div>
+    <div class="product">
+      <img src="img/Rado.webp" alt="Zunpai" />
+      <h3>Rado</h3>
+      <span>Rp 3.583.000</span>
+      <button>Tambah ke Keranjang</button>
+    </div>
+    <div class="product">
+      <img src="img/Doxa.webp" alt="Zunpai" />
+      <h3>Doxa</h3>
+      <span>Rp 43.836.000</span>
+      <button>Tambah ke Keranjang</button>
+    </div>
+    <div class="product">
+      <img src="img/Breitling.webp" alt="Zunpai" />
+      <h3>Breitling</h3>
+      <span>Rp 8.473.000</span>
+      <button>Tambah ke Keranjang</button>
+    </div>
+    <div class="product">
+      <img src="img/Iwc.webp" alt="Zunpai" />
+      <h3>Iwc</h3>
+      <span>Rp 173.000.000</span>
+      <button>Tambah ke Keranjang</button>
+    </div>
+    <div class="product">
+      <img src="img/Audemars Piguet.webp" alt="Zunpai" />
+      <h3>Audemard Piguet</h3>
+      <span>Rp 273.000.000</span>
+      <button>Tambah ke Keranjang</button>
+    </div>
+    <div class="product">
+      <img src="img/Tissot.webp" alt="Zunpai" />
+      <h3>tissot</h3>
+      <span>Rp 73.000.000</span>
+      <button>Tambah ke Keranjang</button>
+    </div>
+    <div class="product">
+      <img src="img/Tag Heuer.webp" alt="Zunpai" />
+      <h3>tag Heuer</h3>
+      <span>Rp 28.213.000</span>
+      <button>Tambah ke Keranjang</button>
+    </div>
+    <div class="product">
+      <img src="img/hamilton.webp" alt="Zunpai" />
+      <h3>Hamilton</h3>
+      <span>Rp 3.265.000</span>
+      <button>Tambah ke Keranjang</button>
+    </div>
+    <div class="product">
+      <img src="img/Tudor.webp" alt="Zunpai" />
+      <h3>Tudor</h3>
+      <span>Rp 12.243.000</span>
+      <button>Tambah ke Keranjang</button>
+    </div>
+    <div class="product">
+      <img src="img/Rolex Silver.webp" alt="Zunpai" />
+      <h3>Rikex silver</h3>
+      <span>Rp 25.000.000</span>
+      <button>Tambah ke Keranjang</button>
+    </div>
+    <div class="product">
+      <img src="img/Rolex White.webp" alt="Zunpai" />
+      <h3>Rolex White</h3>
+      <span>Rp 9.000.000</span>
+      <button>Tambah ke Keranjang</button>
+    </div>
+    <div class="product">
+      <img src="img/Rolex Diamon.webp" alt="Zunpai" />
+      <h3>Rolex Diamon</h3>
+      <span>Rp 24.000.000</span>
+      <button>Tambah ke Keranjang</button>
+    </div>
+    <div class="product">
+      <img src="img/Rolex Gold.webp" alt="Zunpai" />
+      <h3>Rolex Gold</h3>
+      <span>Rp 5.000.000</span>
+      <button>Tambah ke Keranjang</button>
+    </div>
+    <div class="product">
+      <img src="img/Rolex Blue.webp" alt="Zunpai" />
+      <h3>Rolex Blue</h3>
+      <span>Rp 17.000.000</span>
+      <button>Tambah ke Keranjang</button>
+    </div>
+    <div class="product">
+      <img src="img/Rolex Olive Green.webp" alt="Zunpai" />
+      <h3>Rolex Olive Green </h3>
+      <span>Rp 2.000.000</span>
+      <button>Tambah ke Keranjang</button>
+    </div>
+    <div class="product">
+      <img src="img/Rolex Air King.webp" alt="Zunpai" />
+      <h3>Rolex Air King</h3>
+      <span>Rp 28.374.000</span>
+      <button>Tambah ke Keranjang</button>
+    </div>
+    <div class="product">
+      <img src="img/Rolex Steel Black.webp" alt="Zunpai" />
+      <h3>Rolex Stil black</h3>
+      <span>Rp 31.000.000</span>
+      <button>Tambah ke Keranjang</button>
+    </div>
+    <div class="product">
+      <img src="img/Rolex Rose Roman.webp" alt="Zunpai" />
+      <h3>Rolex Rose Roman</h3>
+      <span>Rp 210.000.000</span>
+      <button>Tambah ke Keranjang</button>
+    </div>
+    <div class="product">
+      <img src="img/Rolex jubile.webp" alt="Zunpai" />
+      <h3>Rolex Jubile</h3>
+      <span>Rp 57.000.000</span>
+      <button>Tambah ke Keranjang</button>
+    </div>
+    <div class="product">
+      <img src="img/Rolex dytona.webp" alt="Zunpai" />
+      <h3>Rolex dytona</h3>
+      <span>Rp 29.000.000</span>
+      <button>Tambah ke Keranjang</button>
+    </div>
+  </div>
+</section>
+
+
+    <section class="about" id="tentang">
+      <h2>Tentang Kami</h2>
+      <p>
+       Kami berkomitmen menghadirkan koleksi jam tangan premium dengan harga bersaing, agar setiap orang dapat merasakan pengalaman mewah tanpa harus berkompromi pada kualitas. Dengan layanan pelanggan yang ramah dan terpercaya, Horvion Watch bukan hanya sekadar jam, tetapi simbol gaya hidup dan prestise.
+       Horvion Watch hadir untuk para pecinta jam tangan yang menghargai gaya, presisi, dan kualitas. Setiap jam tangan dirancang dengan detail sempurna, memadukan keanggunan klasik dan inovasi modern, sehingga setiap detik yang Anda rasakan penuh makna.
+       Bergabunglah dengan komunitas Horvion Watch dan temukan jam tangan yang akan menemani setiap momen berharga Anda dengan keanggunan tiada tara.
+      </p>
+    </section>
+
+    <section class="contact" id="kontak">
+      <h2>Hubungi Kami</h2>
+      <p>📍 Alamat: Jl. Merdeka No. 10, Palopo</p>
+      <p>📞 Telepon: +62 812-3456-7890</p>
+      <p>📧 Email: horvionwatch@gmail.com</p>
+      <p>
+        Ikuti kami di:
+        <a href="https://instagram.com/horvionwatch" target="_blank">Instagram</a> |
+        <a href="https://wa.me/6281234567890" target="_blank">WhatsApp</a> |
+        <a href="mailto:horvionwatch@gmail.com">Email</a>
+      </p>
+    </section>
+
+    <footer>
+      <p>&copy; 2025 Horvion Watch |
+        <a href="https://instagram.com/horvionwatch" target="_blank">Instagram</a> |
+        <a href="https://wa.me/6281234567890" target="_blank">WhatsApp</a> |
+        <a href="mailto:horvionwatch@gmail.com">Email</a>
+      </p>
+    </footer>
+
+    <div class="cart-popup" id="cartPopup">
+      <button class="close-btn" onclick="closeCart()">✖</button>
+      <h3>Keranjang Belanja</h3>
+      <div id="cartItems"></div>
+      <p id="totalPrice"></p>
+      <button class="main-btn" onclick="checkout()">Bayar Sekarang</button>
+    </div>
+
+    <div class="checkout-popup" id="checkoutPopup">
+      <button class="close-btn" onclick="closeCheckout()">✖</button>
+      <h3>Pembayaran</h3>
+      <form id="paymentForm">
+        <input type="text" id="nama" placeholder="Nama Lengkap" required />
+        <input type="text" id="alamat" placeholder="Alamat Lengkap" required />
+        <select id="metode" required>
+          <option value="">Metode Pembayaran</option>
+          <option>COD (Bayar di Tempat)</option>
+        </select>
+        <button type="submit" class="main-btn">Konfirmasi Pembayaran</button>
+      </form>
+    </div>
+
+    <div class="toast" id="toast">Produk ditambahkan ke keranjang!</div>
+
+    <!-- === SCRIPT KERANJANG === -->
+    <script>
+      // Cek apakah user sudah login
+if (!localStorage.getItem("userLogin")) {
+    window.location.href = "index.html"; // redirect ke halaman login jika belum login
+}
+
+      let cart = JSON.parse(localStorage.getItem("cart")) || [];
+      const cartIcon = document.getElementById("cartIcon");
+
+      function updateCartCount() {
+        cartIcon.setAttribute("data-count", cart.reduce((a,b)=>a+b.qty,0));
+      }
+
+      // Tambah semua tombol produk ke keranjang otomatis
+      document.querySelectorAll(".product").forEach(prod=>{
+        const btn=prod.querySelector("button");
+        btn.addEventListener("click", ()=>{
+          const name=prod.querySelector("h3").textContent;
+          const price=parseInt(prod.querySelector("span").textContent.replace(/[Rp.\s]/g,""));
+          const existing=cart.find(item=>item.name===name);
+          if(existing) existing.qty++;
+          else cart.push({name,price,qty:1});
+          localStorage.setItem("cart",JSON.stringify(cart));
+          updateCartCount();
+          showToast(`${name} berhasil ditambahkan!`);
+        });
+      });
+
+      function showToast(msg){
+        const toast=document.getElementById("toast");
+        toast.textContent=msg;
+        toast.style.opacity=1;
+        toast.style.display="block";
+        setTimeout(()=>{
+          toast.style.transition="opacity 0.5s";
+          toast.style.opacity=0;
+          setTimeout(()=>toast.style.display="none",500);
+        },1500);
+      }
+
+      function openCart(){
+        const popup=document.getElementById("cartPopup");
+        const items=document.getElementById("cartItems");
+        const total=document.getElementById("totalPrice");
+        items.innerHTML="";
+        let totalHarga=0;
+
+        if(cart.length===0){
+          items.innerHTML="<p>Keranjang kosong.</p>";
+        } else {
+          cart.forEach((item,i)=>{
+            const sub=item.price*item.qty;
+            totalHarga+=sub;
+            items.innerHTML+=`
+            <div class="cart-item">
+              <span>${item.name} (x${item.qty})</span>
+              <span>Rp ${sub.toLocaleString()}</span>
+              <button onclick="removeItem(${i})">Hapus</button>
+            </div>`;
+          });
+        }
+        total.textContent="Total: Rp "+totalHarga.toLocaleString();
+        popup.style.display="block";
+      }
+
+      function removeItem(i){
+        cart.splice(i,1);
+        localStorage.setItem("cart",JSON.stringify(cart));
+        updateCartCount();
+        openCart();
+      }
+
+      function closeCart(){ document.getElementById("cartPopup").style.display="none"; }
+      function checkout(){ closeCart(); document.getElementById("checkoutPopup").style.display="block"; }
+      function closeCheckout(){ document.getElementById("checkoutPopup").style.display="none"; }
+
+      document.getElementById("paymentForm").addEventListener("submit",(e)=>{
+        e.preventDefault();
+        localStorage.removeItem("cart");
+        cart=[];
+        updateCartCount();
+        alert("Pembayaran berhasil! Terima kasih telah berbelanja di Horvion Watch.");
+        closeCheckout();
+      });
+
+      updateCartCount();
+
+const logoutBtn = document.getElementById("logoutBtn");
+
+logoutBtn.addEventListener("click", () => {
+    // Hapus info login dan keranjang
+    localStorage.removeItem("userLogin");
+    localStorage.removeItem("cart");
+    cart = [];
+    updateCartCount();
+
+    // Tampilkan toast opsional
+    showToast("Berhasil logout!");
+
+    // Redirect ke halaman login setelah 0.8 detik
+    setTimeout(() => {
+        window.location.href = "index.html";
+    }, 800);
+});
+
+    </script>
+  </body>
+</html>
